@@ -1143,3 +1143,99 @@ to open the Pull Request for Step 8.
 ### Artifacts
 - docs/journal/ai-journal.md, docs/journal/index.md
 ---
+
+---
+## Entry #36
+**Timestamp:** 2026-08-02T12:10:00
+**Phase:** 8 — PR
+**Assistant:** Claude Code
+**Action Type:** OUTPUT
+**Status:** COMPLETED
+
+### What happened
+Created branch `feature/cra-189-checkin-queue` from `main`, committed
+all Step 5-7 work (server/, app/ additions, docs/requirements.md,
+architecture.md, design-review.md, impl-plan.md, and the updated
+journal), and pushed to `origin`. The `gh` CLI is not installed in this
+environment, so the PR itself could not be opened via `gh pr create`;
+GitHub returned a direct compare/PR-creation link for the pushed branch
+instead, handed to the human to open manually with the prepared PR
+description (summary, known limitations, test plan).
+
+### Input
+Approved Step 7 verification results; all repo changes from Steps 5-7.
+
+### Output
+Branch `feature/cra-189-checkin-queue` pushed to
+https://github.com/deevdeepparidaepam/mm-learning-group-1 (commit
+2eb980b). PR not yet opened — awaiting human action via the provided
+GitHub link.
+
+### Artifacts
+- Branch: feature/cra-189-checkin-queue (commit 2eb980b)
+- https://github.com/deevdeepparidaepam/mm-learning-group-1/pull/new/feature/cra-189-checkin-queue
+---
+
+---
+## Entry #37
+**Timestamp:** 2026-08-02T12:20:00
+**Phase:** 8 — PR
+**Assistant:** Claude Code
+**Action Type:** OUTPUT
+**Status:** COMPLETED
+
+### What happened
+Human opened the pull request manually via the provided compare link.
+Step 8 (PR) is complete — this closes out all 8 steps of the Agentic
+SDLC pipeline for CRA-189 (Patient Check-in Queue).
+
+### Input
+PR opened by human against upstream devdeepparida/mm-learning-group-1
+main branch.
+
+### Output
+Pull Request #1 open at
+https://github.com/devdeepparida/mm-learning-group-1/pull/1, containing
+the full check-in queue implementation, tests, and pipeline docs, with
+known limitations (DB-dependent AC verification, two concurrency races)
+documented in the PR description for reviewer awareness.
+
+### Artifacts
+- https://github.com/devdeepparida/mm-learning-group-1/pull/1
+- docs/requirements.md, docs/architecture.md, docs/design-review.md,
+  docs/impl-plan.md
+- server/, app/src/pages, app/src/hooks, app/src/api, app/tests/e2e
+---
+
+---
+## Entry #38
+**Timestamp:** 2026-08-02T12:35:00
+**Phase:** 8 — PR
+**Assistant:** Claude Code
+**Action Type:** OUTPUT
+**Status:** COMPLETED
+
+### What happened
+Human granted deevdeepparidaepam write access as a collaborator on
+devdeepparida/mm-learning-group-1 (previously push attempts returned
+403). After acceptance, `git push upstream feature/cra-189-checkin-queue`
+succeeded, putting the branch (commit 2eb980b, all 53 files: server/,
+app/ additions including Playwright e2e tests, and the docs/ pipeline
+artifacts) directly onto devdeepparida/mm-learning-group-1 rather than
+only existing on the deevdeepparidaepam fork. PR #1 (already open
+against this same repo/branch) now sources from the branch as pushed
+directly upstream.
+
+### Input
+Confirmed collaborator access; existing local branch
+feature/cra-189-checkin-queue at commit 2eb980b.
+
+### Output
+Branch feature/cra-189-checkin-queue confirmed present on
+devdeepparida/mm-learning-group-1 at commit 2eb980b via
+`git ls-remote upstream refs/heads/feature/cra-189-checkin-queue`.
+
+### Artifacts
+- https://github.com/devdeepparida/mm-learning-group-1/tree/feature/cra-189-checkin-queue
+- https://github.com/devdeepparida/mm-learning-group-1/pull/1
+---

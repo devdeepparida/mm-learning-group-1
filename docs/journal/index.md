@@ -37,3 +37,6 @@
 | #33 | Phase 7 — Verify | QA Assistant | OUTPUT | COMPLETED | 2026-08-02T11:55:00 |
 | #34 | Phase 7 — Verify | QA Assistant | HITL | WAITING_HITL | 2026-08-02T12:00:00 |
 | #35 | Phase 7 — Verify | Claude Code | HITL | APPROVED | 2026-08-02T12:05:00 |
+| #36 | Phase 8 — PR | Claude Code | OUTPUT | COMPLETED | 2026-08-02T12:10:00 |
+| #37 | Phase 8 — PR | Claude Code | OUTPUT | COMPLETED | 2026-08-02T12:20:00 |
+| #38 | Phase 8 — PR | Claude Code | OUTPUT | COMPLETED | 2026-08-02T12:35:00 |
