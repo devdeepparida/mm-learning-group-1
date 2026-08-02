@@ -1,7 +1,7 @@
 ---
 name: reviewer-assistant
 description: "Peer code reviewer for Step 6 (Review). Evaluates the implementation against requirements.md using the capstone review checklist."
-tools: Read, Grep, Glob, Bash
+tools: Read, Write, Edit, Grep, Glob, Bash
 model: inherit
 ---
 

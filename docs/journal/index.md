@@ -40,3 +40,6 @@
 | #36 | Phase 8 — PR | Claude Code | OUTPUT | COMPLETED | 2026-08-02T12:10:00 |
 | #37 | Phase 8 — PR | Claude Code | OUTPUT | COMPLETED | 2026-08-02T12:20:00 |
 | #38 | Phase 8 — PR | Claude Code | OUTPUT | COMPLETED | 2026-08-02T12:35:00 |
+| #39 | Phase 8 — PR | Claude Code | OUTPUT | COMPLETED | 2026-08-02T12:45:00 |
+| #40 | Pipeline Improvement | Claude Code | OUTPUT | COMPLETED | 2026-08-02T13:00:00 |
+| #41 | Phase 2/3 — Architecture/Design Review | Claude Code | OUTPUT | COMPLETED | 2026-08-02T13:05:00 |
