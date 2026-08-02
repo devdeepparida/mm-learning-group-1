@@ -1,0 +1,66 @@
+// CareQueue — Patient Check-in Queue (CRA-189) Prisma schema.
+// See docs/architecture.md > Data Model for the source design.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum QueueEntryStatus {
+  waiting
+  served
+  cancelled
+  no_show
+}
+
+model Appointment {
+  id               String   @id @default(uuid())
+  patientName      String
+  dateOfBirth      DateTime @db.Date
+  confirmationCode String?
+  queueId          String
+  visitDate        DateTime @db.Date
+
+  queueEntries QueueEntry[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([queueId, visitDate])
+  @@index([confirmationCode])
+}
+
+model QueueEntry {
+  id            String           @id @default(uuid())
+  queueId       String
+  appointmentId String?
+  appointment   Appointment?     @relation(fields: [appointmentId], references: [id])
+  ticketNumber  Int
+  status        QueueEntryStatus @default(waiting)
+  checkedInAt   DateTime         @default(now())
+  servedAt      DateTime?
+  cancelledAt   DateTime?
+  positionSnapshot Int           @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // NOTE: Prisma does not support partial indexes natively. The DB-level
+  // unique partial index enforcing "one waiting QueueEntry per
+  // appointmentId" (AC4, Design Review agreed decision #4) is added by hand
+  // in prisma/migrations/00000000000000_init/migration.sql as raw SQL:
+  //   CREATE UNIQUE INDEX "QueueEntry_appointmentId_waiting_unique"
+  //   ON "QueueEntry" ("appointmentId") WHERE "status" = 'waiting';
+  @@index([queueId, status, checkedInAt])
+}
+
+model QueueStats {
+  queueId       String   @id
+  avgWaitMinutes Float   @default(0)
+  servedCount   Int      @default(0)
+  updatedAt     DateTime @updatedAt
+}
