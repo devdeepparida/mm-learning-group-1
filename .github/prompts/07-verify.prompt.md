@@ -1,6 +1,6 @@
 ---
 mode: agent
-description: Step 7 - Playwright CLI (install, codegen, test, debug) to scaffold and run e2e tests, plus unit tests and doc quality check
+description: Step 7 - Playwright CLI (no codegen) to scaffold and run e2e tests, plus unit tests and doc quality check
 ---
 1. Generate/complete unit and integration tests in `app/src` covering the
    happy path and edge cases (missing/empty/"Not Found" states) from
@@ -8,11 +8,13 @@ description: Step 7 - Playwright CLI (install, codegen, test, debug) to scaffold
 2. If `app/playwright.config.ts` doesn't exist, scaffold it with the CLI:
    `cd app && npm init playwright@latest -- --quiet --browser=chromium --gitignore`
    then `npx playwright install --with-deps chromium`.
-3. Start the app (`npm run dev`) and record real flows with
-   `npx playwright codegen <url>` — walk every flow implied by
-   `docs/requirements.md` before writing any script. Never hand-write a
-   locator you haven't confirmed exists in the rendered DOM; treat codegen
-   output as a draft to clean up, not the final test.
+3. Start the app (`npm run dev`). Do **not** use `playwright codegen` —
+   read the actual component source under `app/src` for the real roles,
+   labels, and text, cross-checked against every flow implied by
+   `docs/requirements.md`. Write locators only for elements confirmed in
+   that source, then verify them for real via the CLI test runner itself
+   (`--debug`/`--ui`/`--trace`), iterating until the spec passes against
+   the live app.
 4. Scaffold production-ready specs under `app/tests/e2e/<feature>.spec.ts`,
    one file per feature, one behavior per `test()`. Follow these rules:
    - **Do:** `getByRole`/`getByLabel`/`getByText` locators, auto-waiting

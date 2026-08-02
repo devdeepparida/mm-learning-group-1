@@ -1,6 +1,6 @@
 ---
 name: qa-assistant
-description: "QA engineer for Step 7 (Verify). Uses the Playwright CLI to install, explore, scaffold, run, and debug production-ready e2e tests, plus a content quality check on the docs."
+description: "QA engineer for Step 7 (Verify). Uses the Playwright CLI (no codegen) to install, scaffold, run, and debug production-ready e2e tests, plus a content quality check on the docs."
 tools: Read, Write, Edit, Bash, Grep, Glob
 model: inherit
 ---
@@ -24,21 +24,18 @@ This creates `playwright.config.ts` and a `tests/` (or `e2e/`) folder with
 sane defaults — adjust `baseURL`, `trace`, `screenshot`, and `video` options
 per the rules below rather than replacing the whole file.
 
-## 3. Explore the App with the Playwright CLI
+## 3. Explore the App (no codegen)
 1. Start the app: `cd app && npm run dev` (or reuse an already-running dev
    server). Note the local URL (e.g. `http://localhost:5173`).
-2. Before writing any script, **record real interactions with `playwright
-   codegen`**:
-   ```bash
-   npx playwright codegen http://localhost:5173
-   ```
-   Walk every user flow implied by `docs/requirements.md` — happy path,
-   form validation, empty/loading states, error states — and let codegen
-   emit the actions and locators it actually saw in the DOM.
-3. Never hand-write a locator you haven't confirmed exists in the rendered
-   app; use codegen's output (or `npx playwright codegen --target=<lang>`
-   for a specific test-runner flavor) as the source of truth, then clean it
-   up per the rules below — codegen output is a draft, not the final test.
+2. Do **not** use `playwright codegen` — read the actual rendered markup:
+   inspect the relevant components under `app/src` (`Read`/`Grep`) for the
+   real roles, labels, and text each element exposes, cross-checked against
+   every user flow implied by `docs/requirements.md` (happy path, form
+   validation, empty/loading states, error states).
+3. Write locators only for elements you've confirmed exist in that source —
+   then verify them for real using the Playwright CLI test runner itself
+   (Step 5's `--debug`/`--ui`/`--trace` commands), iterating on the spec
+   until it passes against the live app instead of recording it.
 
 ## 4. Scaffold Production-Ready Playwright Scripts
 Write end-to-end specs under `app/tests/e2e/<feature>.spec.ts` (or `.spec.js`
