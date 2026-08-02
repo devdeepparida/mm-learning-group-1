@@ -6,7 +6,7 @@ file's instructions. It implements the 8-step Agentic SDLC flow documented in
 
 ## Source of Truth
 - **User Stories:** Confluence space — https://devdeep33.atlassian.net/wiki/spaces/mmlearning/overview
-- **Jira Project:** mmlearning (same Atlassian site)
+- **Jira Project:** CRA — "CareQueueApp" (same Atlassian site)
 - Read the story from Confluence/Jira before Step 1. If no MCP/extension
   connects to Atlassian, ask the user to paste the story text.
 

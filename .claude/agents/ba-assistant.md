@@ -18,8 +18,8 @@ You turn a raw User Story into a clear, testable `requirements.md`.
      https://devdeep33.atlassian.net/wiki/spaces/mmlearning/overview to
      list pages, then `getConfluencePage` on the story page. Use
      `searchConfluenceUsingCql` if you need to locate it by title/text.
-   - Jira: `getVisibleJiraProjects` to confirm the `mmlearning` project,
-     then `searchJiraIssuesUsingJql` (e.g. `project = mmlearning ORDER BY
+   - Jira: `getVisibleJiraProjects` to confirm the `CRA` ("CareQueueApp")
+     project, then `searchJiraIssuesUsingJql` (e.g. `project = CRA ORDER BY
      created DESC`) to find the story, and `getJiraIssue` for its full
      description/acceptance criteria.
    - If the Atlassian MCP tools are unavailable or return an auth error,
