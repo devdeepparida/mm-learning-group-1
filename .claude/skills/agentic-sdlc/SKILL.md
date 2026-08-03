@@ -29,3 +29,12 @@ Usage: `/agentic-sdlc <step>` where `<step>` is one of:
 3. Show the resulting file/diff to the user and stop — do not auto-advance
    to the next step. Wait for explicit approval.
 4. Only after approval, suggest the next step name.
+
+## Jira Status Sync
+The linked Jira issue must move with the pipeline: `To Do` → `In Progress`
+at `requirements` kickoff, `In Progress` → `In Review` when `pr` opens the
+PR, and `In Review` → `Done` once that PR merges. See `.claude/CLAUDE.md`'s
+Jira Status Sync section for the transition mechanics — `ba-assistant` and
+`dev-assistant` handle their respective transitions automatically; if you
+(the orchestrator) are the one who performs the merge rather than
+`dev-assistant`, apply the `Done` transition yourself the same way.
